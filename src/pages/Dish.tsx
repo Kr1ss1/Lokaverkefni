@@ -1,0 +1,31 @@
+import { Link, useParams } from "react-router";
+import { useFetch } from "../hooks/Fetch";
+import type { MenuData } from "../types/types";
+
+export default function Dish() {
+  const { id } = useParams();
+  const { data, loading, error } = useFetch<MenuData>("/data/menu.json");
+
+  if (loading) return <p>Hleð...</p>;
+  if (error || !data) return <p>Villa við að sækja matseðil.</p>;
+
+  const item = data.menuItems.find((d) => d.id === Number(id));
+
+  if (!item) {
+    return (
+      <section>
+        <h1>Réttur fannst ekki</h1>
+        <Link to="/matsedill">Til baka á matseðil</Link>
+      </section>
+    );
+  }
+
+  return (
+    <article>
+      <h1>{item.name}</h1>
+      <p>{item.description}</p>
+      <p>{item.price.toLocaleString("is-IS")} kr.</p>
+      <Link to="/matsedill">Til baka á matseðil</Link>
+    </article>
+  );
+}

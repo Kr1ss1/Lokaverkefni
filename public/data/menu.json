@@ -1,0 +1,14 @@
+{
+  "categories": [
+    { "id": "forrettir", "name": "Forréttir" },
+    { "id": "adalrettir", "name": "Aðalréttir" },
+    { "id": "eftirrettir", "name": "Eftirréttir" }
+  ],
+  "menuItems": [
+    { "id": 1, "name": "Kjúklingasalat með fersku grænmeti", "description": "Grillaður kjúklingur á fersku salati með sinnepsdressingu.", "price": 3490, "category": "forrettir", "vegetarian": false, "allergens": ["sinnep"] },
+    { "id": 2, "name": "Rjómalöguð sveppasúpa", "description": "Heimagerð súpa úr íslenskum sveppum, borin fram með brauði.", "price": 2490, "category": "forrettir", "vegetarian": true, "allergens": ["mjólk", "glúten"] },
+    { "id": 3, "name": "Pönnusteiktur lax", "description": "Lax með kartöflum, grænmeti og hvítvínssósu.", "price": 5490, "category": "adalrettir", "vegetarian": false, "allergens": ["fiskur", "mjólk"] },
+    { "id": 4, "name": "Lambalæri", "description": "Hægeldað lambalæri með rótargrænmeti og soðsósu.", "price": 6290, "category": "adalrettir", "vegetarian": false, "allergens": [] },
+    { "id": 5, "name": "Skyrkaka", "description": "Skyrkaka með bláberjum og hafrabotni.", "price": 2190, "category": "eftirrettir", "vegetarian": true, "allergens": ["mjólk", "glúten"] }
+  ]
+}
