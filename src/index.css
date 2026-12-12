@@ -36,5 +36,14 @@ body {
 }
 
 .footer {
+  display: flex;
+  gap: 3rem;
   padding: 2rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 500px;
 }
