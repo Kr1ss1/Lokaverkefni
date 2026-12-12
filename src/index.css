@@ -1,6 +1,18 @@
+:root {
+  --bg: #ffffff;
+  --text: #222222;
+}
+
+[data-theme="dark"] {
+  --bg: #1e1e1e;
+  --text: #eeeeee;
+}
+
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
 }
 
 .header {

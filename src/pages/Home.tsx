@@ -14,6 +14,14 @@ export default function Home() {
       </section>
 
       <section>
+        <h2>Velkomin</h2>
+        <p>
+          Nordic Bites er notalegur veitingastaður í hjarta Reykjavíkur þar sem
+          við eldum úr fersku, íslensku hráefni.
+        </p>
+      </section>
+
+      <section>
         <h2>Sýnishorn af matseðli</h2>
         {loading && <p>Hleð...</p>}
         {error && <p>Villa við að sækja matseðil.</p>}
