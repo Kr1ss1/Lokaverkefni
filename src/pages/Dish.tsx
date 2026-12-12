@@ -20,11 +20,18 @@ export default function Dish() {
     );
   }
 
+  const category = data.categories.find((c) => c.id === item.category);
+
   return (
     <article>
       <h1>{item.name}</h1>
       <p>{item.description}</p>
       <p>{item.price.toLocaleString("is-IS")} kr.</p>
+      <p>Flokkur: {category?.name}</p>
+      <p>
+        Ofnæmisvaldar:{" "}
+        {item.allergens.length > 0 ? item.allergens.join(", ") : "Engir"}
+      </p>
       <Link to="/matsedill">Til baka á matseðil</Link>
     </article>
   );

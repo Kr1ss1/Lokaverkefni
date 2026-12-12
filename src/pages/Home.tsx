@@ -1,8 +1,33 @@
+import { useFetch } from "../hooks/Fetch";
+import type { MenuData } from "../types/types";
+import MenuCard from "../components/MenuCard";
+import QuoteBox from "../components/QuoteBox";
+
 export default function Home() {
+  const { data, loading, error } = useFetch<MenuData>("/data/menu.json");
+
   return (
-    <section className="hero">
-      <h1>Nordic Bites</h1>
-      <p>Góður matur – góð stund</p>
-    </section>
+    <>
+      <section className="hero">
+        <h1>Nordic Bites</h1>
+        <p>Góður matur – góð stund</p>
+      </section>
+
+      <section>
+        <h2>Sýnishorn af matseðli</h2>
+        {loading && <p>Hleð...</p>}
+        {error && <p>Villa við að sækja matseðil.</p>}
+        <div className="grid">
+          {data?.menuItems.slice(0, 3).map((item) => (
+            <MenuCard key={item.id} item={item} />
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2>Tilvitnun dagsins</h2>
+        <QuoteBox />
+      </section>
+    </>
   );
 }
