@@ -1,4 +1,5 @@
 import { Outlet } from "react-router";
+import { Toaster } from "sonner";
 import Header from "./Header";
 import Footer from "./Footer";
 
@@ -10,6 +11,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <Toaster position="top-center" richColors />
     </>
   );
 }

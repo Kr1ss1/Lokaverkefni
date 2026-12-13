@@ -1,5 +1,5 @@
 import { NavLink } from "react-router";
-import { Moon, Sun } from "lucide-react";
+import { Moon, Sun, UtensilsCrossed } from "lucide-react";
 import { useTheme } from "../context/ThemeComtext";
 
 export default function Header() {
@@ -7,8 +7,11 @@ export default function Header() {
 
   return (
     <header className="header">
-      <NavLink to="/" className="logo">Nordic Bites</NavLink>
-      <nav>
+      <NavLink to="/" className="logo">
+        <UtensilsCrossed size={24} aria-hidden="true" />
+        Nordic Bites
+      </NavLink>
+      <nav aria-label="Aðalvalmynd">
         <ul className="nav-list">
           <li><NavLink to="/" end>Forsíða</NavLink></li>
           <li><NavLink to="/matsedill">Matseðill</NavLink></li>
@@ -16,7 +19,11 @@ export default function Header() {
           <li><NavLink to="/hafa-samband">Hafa samband</NavLink></li>
         </ul>
       </nav>
-      <button onClick={toggleTheme} aria-label="Skipta um þema">
+      <button
+        className="icon-button"
+        onClick={toggleTheme}
+        aria-label={theme === "light" ? "Skipta í dökkt þema" : "Skipta í ljóst þema"}
+      >
         {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
       </button>
     </header>

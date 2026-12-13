@@ -7,7 +7,7 @@ export default function Dish() {
   const { data, loading, error } = useFetch<MenuData>("/data/menu.json");
 
   if (loading) return <p>Hleð...</p>;
-  if (error || !data) return <p>Villa við að sækja matseðil.</p>;
+  if (error || !data) return <p className="error">Villa við að sækja matseðil.</p>;
 
   const item = data.menuItems.find((d) => d.id === Number(id));
 
@@ -15,7 +15,8 @@ export default function Dish() {
     return (
       <section>
         <h1>Réttur fannst ekki</h1>
-        <Link to="/matsedill">Til baka á matseðil</Link>
+        <p className="error">Enginn réttur er til með númerið {id}.</p>
+        <Link to="/matsedill">← Til baka á matseðil</Link>
       </section>
     );
   }
@@ -23,16 +24,16 @@ export default function Dish() {
   const category = data.categories.find((c) => c.id === item.category);
 
   return (
-    <article>
+    <article className="dish">
       <h1>{item.name}</h1>
       <p>{item.description}</p>
-      <p>{item.price.toLocaleString("is-IS")} kr.</p>
+      <p className="price">{item.price.toLocaleString("is-IS")} kr.</p>
       <p>Flokkur: {category?.name}</p>
       <p>
         Ofnæmisvaldar:{" "}
         {item.allergens.length > 0 ? item.allergens.join(", ") : "Engir"}
       </p>
-      <Link to="/matsedill">Til baka á matseðil</Link>
+      <Link to="/matsedill">← Til baka á matseðil</Link>
     </article>
   );
 }

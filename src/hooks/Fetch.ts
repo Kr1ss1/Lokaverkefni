@@ -4,6 +4,7 @@ export function useFetch<T>(url: string) {
   const [data, setData] = useState<T | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     let ignore = false;
@@ -12,7 +13,7 @@ export function useFetch<T>(url: string) {
       setLoading(true);
       setError(null);
       try {
-        const res = await fetch(url);
+        const res = await fetch(url, { cache: "no-store" });
         if (!res.ok) throw new Error(`Villa: ${res.status}`);
         const json: T = await res.json();
         if (!ignore) setData(json);
@@ -27,7 +28,11 @@ export function useFetch<T>(url: string) {
     return () => {
       ignore = true;
     };
-  }, [url]);
+  }, [url, reloadKey]);
 
-  return { data, loading, error };
+  function reload() {
+    setReloadKey((k) => k + 1);
+  }
+
+  return { data, loading, error, reload };
 }

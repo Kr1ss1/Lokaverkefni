@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router";
+import { MotionConfig } from "motion/react";
 import Layout from "./components/Layout";
 import { ThemeProvider } from "./context/ThemeComtext";
 import Home from "./pages/Home";
@@ -28,8 +29,10 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <ThemeProvider>
-      <RouterProvider router={router} />
-    </ThemeProvider>
+    <MotionConfig reducedMotion="user">
+      <ThemeProvider>
+        <RouterProvider router={router} />
+      </ThemeProvider>
+    </MotionConfig>
   </StrictMode>,
 );
